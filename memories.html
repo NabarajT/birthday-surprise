@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Beautiful Memories ❤️</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',Arial,sans-serif;
+}
+
+
+body{
+
+background:linear-gradient(135deg,#ffe6eb,#fff5f7);
+text-align:center;
+padding:20px;
+
+}
+
+
+
+/* HEART MUSIC BUTTON */
+
+
+.music-heart{
+
+position:fixed;
+
+top:20px;
+
+right:20px;
+
+width:60px;
+
+height:60px;
+
+background:#ff4d6d;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:30px;
+
+cursor:pointer;
+
+z-index:999;
+
+box-shadow:0 5px 20px rgba(255,77,109,.5);
+
+animation:heartbeat 1.5s infinite;
+
+}
+
+
+
+@keyframes heartbeat{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+
+
+
+/* TITLE */
+
+
+h1{
+
+color:#ff4d6d;
+
+font-size:36px;
+
+margin:30px 0 10px;
+
+}
+
+
+
+.subtitle{
+
+color:#555;
+
+font-size:18px;
+
+margin-bottom:35px;
+
+}
+
+
+
+
+/* PHOTO GALLERY */
+
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+max-width:900px;
+
+margin:auto;
+
+}
+
+
+
+.gallery img{
+
+width:100%;
+
+height:300px;
+
+object-fit:contain;
+
+background:white;
+
+padding:10px;
+
+border-radius:25px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+transition:.5s;
+
+}
+
+
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+}
+
+
+
+
+
+/* MESSAGE */
+
+
+.message{
+
+background:white;
+
+max-width:700px;
+
+margin:40px auto;
+
+padding:30px;
+
+border-radius:25px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+color:#555;
+
+font-size:18px;
+
+line-height:1.6;
+
+}
+
+
+
+.message h2{
+
+color:#ff4d6d;
+
+margin-bottom:15px;
+
+}
+
+
+
+
+
+/* VIDEO SECTION */
+
+
+.video-section{
+
+margin-top:50px;
+
+}
+
+
+
+.video-section h2{
+
+color:#ff4d6d;
+
+font-size:32px;
+
+}
+
+
+
+.video-section p{
+
+color:#555;
+
+font-size:18px;
+
+margin:15px 0 30px;
+
+}
+
+
+
+
+.video-gallery{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+
+max-width:900px;
+
+margin:auto;
+
+}
+
+
+
+.video-card{
+
+background:white;
+
+padding:10px;
+
+border-radius:25px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+
+
+.video-card video{
+
+width:100%;
+
+height:320px;
+
+object-fit:contain;
+
+background:black;
+
+border-radius:20px;
+
+}
+
+
+
+
+
+/* BACK BUTTON */
+
+
+.back-btn{
+
+display:inline-block;
+
+margin:40px;
+
+padding:15px 35px;
+
+background:#ff4d6d;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+
+
+
+/* MOBILE */
+
+
+@media(max-width:600px){
+
+
+h1{
+
+font-size:28px;
+
+}
+
+
+
+.gallery{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.gallery img{
+
+height:350px;
+
+}
+
+
+
+.video-gallery{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.video-card video{
+
+height:400px;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+<!-- MUSIC -->
+
+
+<audio id="bgMusic" loop>
+
+<source src="Musics/play.mp3" type="audio/mp3">
+
+</audio>
+
+
+
+<div class="music-heart" onclick="toggleMusic()">
+
+❤️
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let music=document.getElementById("bgMusic");
+
+let heart=document.querySelector(".music-heart");
+
+
+
+// Try autoplay
+
+
+window.addEventListener("load",()=>{
+
+
+music.volume=0.5;
+
+
+music.play()
+
+.then(()=>{
+
+heart.innerHTML="💖";
+
+})
+
+.catch(()=>{
+
+console.log("Autoplay blocked");
+
+});
+
+
+});
+
+
+
+
+// First touch starts music
+
+
+document.addEventListener("click",()=>{
+
+
+if(music.paused){
+
+music.play();
+
+heart.innerHTML="💖";
+
+}
+
+
+},{once:true});
+
+
+
+
+
+
+function toggleMusic(){
+
+
+if(music.paused){
+
+
+music.play();
+
+heart.innerHTML="💖";
+
+
+}
+
+else{
+
+
+music.pause();
+
+heart.innerHTML="💔";
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+
+
+<h1>
+
+📸 Our Beautiful Memories ❤️
+
+</h1>
+
+
+
+<p class="subtitle">
+
+Every picture holds a special moment with you ✨
+
+</p>
+
+
+
+
+
+
+
+<!-- PHOTOS -->
+
+
+<div class="gallery">
+
+
+<img src="Photos/i.jpg">
+
+<img src="Photos/j.jpg">
+
+<img src="Photos/k.jpg">
+
+<img src="Photos/l.jpg">
+
+<img src="Photos/m.jpg">
+
+<img src="Photos/n.jpg">
+
+<img src="Photos/o.jpg">
+
+<img src="Photos/p.jpg">
+
+
+</div>
+
+
+
+
+
+
+
+<div class="message">
+
+
+<h2>
+
+💖 My Favorite Moments With You
+
+</h2>
+
+
+<p>
+
+
+Every smile, every laugh, and every little moment
+
+with you has become a beautiful memory.
+
+Thank you for making my life more colorful and special.
+
+❤️
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- VIDEOS -->
+
+
+<section class="video-section">
+
+
+<h2>
+
+🎥 Our Video Memories ❤️
+
+</h2>
+
+
+<p>
+
+Some moments are too precious to be captured only in pictures ✨
+
+</p>
+
+
+
+
+<div class="video-gallery">
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/a.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/b.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/c.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/d.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/e.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/f.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/g.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/h.mp4">
+</video>
+</div>
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/aa.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/bb.mp4">
+</video>
+</div>
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/cc.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/dd.mp4">
+</video>
+</div>
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/ee.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/ff.mp4">
+</video>
+</div>
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/gg.mp4">
+</video>
+</div>
+
+
+
+<div class="video-card">
+<video autoplay muted loop playsinline>
+<source src="Videos/hh.mp4">
+</video>
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<a href="index.html" class="back-btn">
+⬅ Back To Birthday Surprise
+</a>
+
+
+
+
+
+</body>
+
+</html>
